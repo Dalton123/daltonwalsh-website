@@ -32,7 +32,9 @@ const intro = 'Selected frontend projects, with recent React, Next.js and person
     <section class="listing-section">
       <div class="container">
         <div class="cards-grid cards-grid--portfolio">
-          {items.map((item) => <PortfolioCard item={item} />)}
+          {items.map((item, index) => (
+            <PortfolioCard item={item} priority={index === 0 ? 'high' : index < 3 ? 'eager' : undefined} />
+          ))}
         </div>
       </div>
     </section>

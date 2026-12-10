@@ -3,9 +3,11 @@ import { formatDate, imageForItem, type MigratedItem } from '../lib/content';
 
 interface Props {
   post: MigratedItem;
+  /** 'high' for the likely LCP image, 'eager' for other above-the-fold cards. */
+  priority?: 'high' | 'eager';
 }
 
-const { post } = Astro.props;
+const { post, priority } = Astro.props;
 const image = imageForItem(post);
 const date = formatDate(post.date);
 ---
@@ -15,7 +17,7 @@ const date = formatDate(post.date);
     {
       image && (
         <span class="content-card__image">
-          <img src={image} alt="" width="900" height="620" loading="lazy" decoding="async" />
+          <img src={image} alt="" width="900" height="620" loading={priority ? undefined : 'lazy'} fetchpriority={priority === 'high' ? 'high' : undefined} decoding="async" />
         </span>
       )
     }

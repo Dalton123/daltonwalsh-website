@@ -101,7 +101,7 @@ const portrait = '/media/2021/03/image-1-768x606.jpg';
           <a class="text-link" href="/work/">All Work</a>
         </div>
         <div class="featured-work-grid">
-          {featuredWork.map((item) => item && <PortfolioCard item={item} featured />)}
+          {featuredWork.map((item) => item && <PortfolioCard item={item} featured priority="eager" />)}
         </div>
         <div class="supporting-work-grid">
           {supportingWork.map((item) => <PortfolioCard item={item} compact />)}

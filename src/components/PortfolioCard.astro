@@ -5,9 +5,11 @@ interface Props {
   item: MigratedItem;
   featured?: boolean;
   compact?: boolean;
+  /** 'high' for the likely LCP image, 'eager' for other above-the-fold cards. */
+  priority?: 'high' | 'eager';
 }
 
-const { item, featured = false, compact = false } = Astro.props;
+const { item, featured = false, compact = false, priority } = Astro.props;
 const image = imageForItem(item);
 const date = formatDate(item.date);
 ---
@@ -17,7 +19,7 @@ const date = formatDate(item.date);
     {
       image && (
         <span class="content-card__image">
-          <img src={image} alt="" width="900" height="620" loading="lazy" decoding="async" />
+          <img src={image} alt="" width="900" height="620" loading={priority ? undefined : 'lazy'} fetchpriority={priority === 'high' ? 'high' : undefined} decoding="async" />
         </span>
       )
     }
