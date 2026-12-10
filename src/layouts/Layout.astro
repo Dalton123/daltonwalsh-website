@@ -58,6 +58,7 @@ const isBlogRoute = pathname.startsWith('/blog/');
     <meta property="og:type" content="website" />
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <slot name="head" />
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>

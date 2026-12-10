@@ -7,6 +7,8 @@ import {
   formatDate,
   getBlogPosts,
   ogImageForItem,
+  SITE_NAME,
+  SITE_URL,
   titleForItem,
   type MigratedItem,
 } from '../../lib/content';
@@ -24,15 +26,33 @@ interface Props {
 
 const { post } = Astro.props;
 const date = formatDate(post.date);
+const canonical = canonicalForRoute(post.route);
+const ogImage = ogImageForItem(post);
+// WordPress dates are 'YYYY-MM-DD HH:MM:SS'; schema.org expects ISO 8601.
+const isoDate = (value?: string) => (value ? value.replace(' ', 'T') : undefined);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: descriptionForItem(post),
+  datePublished: isoDate(post.date),
+  dateModified: isoDate(post.modified || post.date),
+  image: ogImage ? new URL(ogImage, SITE_URL).toString() : undefined,
+  mainEntityOfPage: canonical,
+  author: { '@type': 'Person', name: SITE_NAME, url: `${SITE_URL}/` },
+};
+// Escape '<' so post text can never close the script element.
+const articleJson = JSON.stringify(articleSchema).replace(/</g, '\\u003c');
 ---
 
 <Layout
   title={titleForItem(post)}
   description={descriptionForItem(post)}
-  canonical={canonicalForRoute(post.route)}
-  ogImage={ogImageForItem(post)}
+  canonical={canonical}
+  ogImage={ogImage}
   bodyClass="detail-template detail-template--blog"
 >
+  <script slot="head" type="application/ld+json" set:html={articleJson} />
   <main id="main" class="page-main">
     <div class="detail-chrome">
       <a class="detail-chrome__back" href="/blog/"><span aria-hidden="true">&larr;</span> Back to blog</a>
