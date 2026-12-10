@@ -32,7 +32,9 @@ const intro = 'Tutorials, project notes and web development write-ups from front
     <section class="listing-section">
       <div class="container">
         <div class="cards-grid cards-grid--blog">
-          {posts.map((post) => <BlogCard post={post} />)}
+          {posts.map((post, index) => (
+            <BlogCard post={post} priority={index === 0 ? 'high' : index < 3 ? 'eager' : undefined} />
+          ))}
         </div>
       </div>
     </section>

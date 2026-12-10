@@ -1,5 +1,5 @@
 # Launch Readiness Report
-Generated: 2026-05-27T09:36:46.878Z
+Generated: 2026-12-10T12:25:30.951Z
 ## Status
 Astro build output passes the launch-readiness checks.
 ## Checks
@@ -9,8 +9,14 @@ Astro build output passes the launch-readiness checks.
 | blog count | pass | 20 blog JSON files |
 | portfolio count | pass | 11 portfolio JSON files |
 | expected routes | pass | all expected routes exist |
-| images load | pass | 278 generated media references exist |
+| metadata complete | pass | every generated page has one non-empty title and description |
+| titles unique | pass | 36 generated titles are unique |
+| title branding and tokens | pass | all generated titles contain branding once and no Yoast template tokens |
+| approved metadata copy | pass | 14 approved routes match exact metadata copy |
+| indexable H1 semantics | pass | every indexable generated route has exactly one non-empty, non-image-only H1 |
+| images load | pass | 276 generated media references exist |
 | internal links | pass | no broken internal links found |
+| canonical internal links | pass | all internal route links use trailing slashes |
 | comment UI removed | pass | no WordPress comment UI markers in generated HTML |
 | load-more controls removed | pass | no generated load-more control markup |
 | YouTube embeds | pass | YouTube source content renders as iframe embeds |

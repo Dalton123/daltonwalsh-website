@@ -1,20 +1,23 @@
 :root {
-  color-scheme: light;
-  --bg: #f7f0e7;
-  --bg-soft: #efe4d6;
-  --surface: #fffaf2;
-  --surface-strong: #ffffff;
-  --ink: #1b1814;
-  --muted: #6f6559;
-  --line: #decfbd;
-  --line-strong: #c8b6a1;
-  --accent: #2e6657;
-  --accent-strong: #1f4a3f;
-  --accent-warm: #ad6334;
-  --accent-soft: #ead1b6;
-  --code-bg: #111417;
-  --code-ink: #f7f0e7;
-  --shadow: 0 18px 48px rgba(55, 38, 23, 0.12);
+  /* Follow the OS scheme by default; the toggle pins one via <meta name="color-scheme">. */
+  color-scheme: light dark;
+  --bg: light-dark(#f7f0e7, #15120f);
+  --bg-soft: light-dark(#efe4d6, #211b16);
+  --surface: light-dark(#fffaf2, #1d1814);
+  --surface-strong: light-dark(#ffffff, #241f1a);
+  --ink: light-dark(#1b1814, #f4eadf);
+  --muted: light-dark(#6f6559, #c2b3a4);
+  --line: light-dark(#decfbd, #3c3128);
+  --line-strong: light-dark(#c8b6a1, #584638);
+  --accent: light-dark(#2e6657, #8fc3ab);
+  --accent-strong: light-dark(#1f4a3f, #b8decf);
+  --accent-warm: light-dark(#ad6334, #e2a36f);
+  --accent-soft: light-dark(#ead1b6, #3a2d22);
+  --on-accent: light-dark(#ffffff, #15120f);
+  --code-bg: light-dark(#111417, #090b0c);
+  --code-ink: light-dark(#f7f0e7, #f6efe7);
+  --shadow-color: light-dark(rgba(55, 38, 23, 0.12), rgba(0, 0, 0, 0.32));
+  --shadow: 0 18px 48px var(--shadow-color);
   --radius: 8px;
   --header-height: 66px;
   --max: 1120px;
@@ -25,23 +28,55 @@
   font-family: var(--font-body);
 }
 
-html[data-theme="dark"] {
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg: #15120f;
-  --bg-soft: #211b16;
-  --surface: #1d1814;
-  --surface-strong: #241f1a;
-  --ink: #f4eadf;
-  --muted: #c2b3a4;
-  --line: #3c3128;
-  --line-strong: #584638;
-  --accent: #8fc3ab;
-  --accent-strong: #b8decf;
-  --accent-warm: #e2a36f;
-  --accent-soft: #3a2d22;
-  --code-bg: #090b0c;
-  --code-ink: #f6efe7;
-  --shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+}
+
+/* Browsers without light-dark() follow the OS preference only. */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --bg: #f7f0e7;
+    --bg-soft: #efe4d6;
+    --surface: #fffaf2;
+    --surface-strong: #ffffff;
+    --ink: #1b1814;
+    --muted: #6f6559;
+    --line: #decfbd;
+    --line-strong: #c8b6a1;
+    --accent: #2e6657;
+    --accent-strong: #1f4a3f;
+    --accent-warm: #ad6334;
+    --accent-soft: #ead1b6;
+    --on-accent: #ffffff;
+    --code-bg: #111417;
+    --code-ink: #f7f0e7;
+    --shadow-color: rgba(55, 38, 23, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15120f;
+      --bg-soft: #211b16;
+      --surface: #1d1814;
+      --surface-strong: #241f1a;
+      --ink: #f4eadf;
+      --muted: #c2b3a4;
+      --line: #3c3128;
+      --line-strong: #584638;
+      --accent: #8fc3ab;
+      --accent-strong: #b8decf;
+      --accent-warm: #e2a36f;
+      --accent-soft: #3a2d22;
+      --on-accent: #15120f;
+      --code-bg: #090b0c;
+      --code-ink: #f6efe7;
+      --shadow-color: rgba(0, 0, 0, 0.32);
+    }
+  }
 }
 
 * {
@@ -286,12 +321,23 @@ li {
   display: none;
 }
 
-html[data-theme="dark"] .theme-toggle__icon--moon {
+/* The rendered scheme is dark when pinned dark, or when following a dark OS. */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__icon--moon {
   display: none;
 }
 
-html[data-theme="dark"] .theme-toggle__icon--sun {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__icon--sun {
   display: inline-grid;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__icon--moon {
+    display: none;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__icon--sun {
+    display: inline-grid;
+  }
 }
 
 .site-footer a:hover {
@@ -919,7 +965,7 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   background-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 820;
   padding: 0 18px;
   text-decoration: none;
@@ -931,7 +977,7 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 .wp-block-button__link:hover {
   border-color: var(--accent-strong);
   background-color: var(--accent-strong);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .text-link {
@@ -1002,6 +1048,11 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 }
 
 .migrated-content h3 {
+  font-size: 1.75rem;
+  margin-block: 34px 14px;
+}
+
+.migrated-content h2.migrated-heading--legacy-h3 {
   font-size: 1.75rem;
   margin-block: 34px 14px;
 }
@@ -1377,6 +1428,10 @@ pre code {
   }
 
   .migrated-content h3 {
+    font-size: 1.45rem;
+  }
+
+  .migrated-content h2.migrated-heading--legacy-h3 {
     font-size: 1.45rem;
   }
 }
