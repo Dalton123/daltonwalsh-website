@@ -39,7 +39,8 @@ const articleSchema = {
   dateModified: isoDate(post.modified || post.date),
   image: ogImage ? new URL(ogImage, SITE_URL).toString() : undefined,
   mainEntityOfPage: canonical,
-  author: { '@type': 'Person', name: SITE_NAME, url: `${SITE_URL}/` },
+  // A stable @id tells crawlers every post shares one author entity.
+  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/` },
 };
 // Escape '<' so post text can never close the script element.
 const articleJson = JSON.stringify(articleSchema).replace(/</g, '\\u003c');
